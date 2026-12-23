@@ -1,6 +1,6 @@
 {
   "name": "envdoc-js",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find environment variables in your JS/TS code and keep .env.example in sync.",
   "type": "module",
   "bin": {

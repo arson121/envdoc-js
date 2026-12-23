@@ -104,23 +104,19 @@ export async function runCli(
     return 0;
   }
 
+  // Shells split unquoted paths containing spaces into separate positionals.
+  // A command accepts at most one directory, so rejoin the pieces.
   let command;
-  let directoryArgument;
+  let directoryParts;
   if (positionals.length > 0 && COMMANDS.has(positionals[0])) {
     command = positionals[0];
-    directoryArgument = positionals[1];
-    if (positionals.length > 2) {
-      writeError("envdoc: too many arguments\nRun envdoc --help for usage.\n");
-      return 2;
-    }
+    directoryParts = positionals.slice(1);
   } else {
     command = "check";
-    directoryArgument = positionals[0];
-    if (positionals.length > 1) {
-      writeError("envdoc: too many arguments\nRun envdoc --help for usage.\n");
-      return 2;
-    }
+    directoryParts = positionals;
   }
+  const directoryArgument =
+    directoryParts.length === 0 ? undefined : directoryParts.join(" ");
 
   const root = path.resolve(cwd, directoryArgument ?? ".");
   const ignore = values.ignore

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { test } from "node:test";
@@ -135,4 +135,19 @@ test("missing directory exits with code 2", async (t) => {
   );
   assert.equal(result.code, 2);
   assert.match(result.stderr, /Directory not found/);
+});
+
+test("unquoted directory paths with spaces are rejoined", async (t) => {
+  const directory = await createProject(t);
+  const spaced = path.join(directory, "folder with spaces");
+  await mkdir(spaced, { recursive: true });
+  await writeFile(
+    path.join(spaced, "config.js"),
+    "export const port = process.env.NESTED_PORT;\n",
+  );
+
+  // Emulate a shell that splits an unquoted path on spaces.
+  const result = await invoke(["scan", ...spaced.split(" ")], directory);
+  assert.equal(result.code, 0);
+  assert.match(result.stdout, /NESTED_PORT {2}config\.js:1/);
 });
