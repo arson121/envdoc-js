@@ -1,0 +1,41 @@
+{
+  "name": "envdoc-js",
+  "version": "0.1.0",
+  "description": "Find environment variables in your JS/TS code and keep .env.example in sync.",
+  "type": "module",
+  "bin": {
+    "envdoc": "./bin/envdoc.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "dotenv",
+    "env",
+    ".env.example",
+    "cli",
+    "documentation"
+  ],
+  "license": "MIT",
+  "author": "Arson",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arson121/envdoc-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arson121/envdoc-js/issues"
+  },
+  "homepage": "https://github.com/arson121/envdoc-js#readme"
+}
