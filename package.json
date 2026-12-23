@@ -4,7 +4,7 @@
   "description": "Find environment variables in your JS/TS code and keep .env.example in sync.",
   "type": "module",
   "bin": {
-    "envdoc": "./bin/envdoc.js"
+    "envdoc": "bin/envdoc.js"
   },
   "exports": {
     ".": "./src/index.js"
